@@ -219,8 +219,6 @@ The initial migration creates the enum types, tables, indexes, and foreign keys.
 
 The later migration adds `Resource.maxDurationHours` as a non-null integer with database default `4`.
 
-ER diagram: https://dbdiagram.io/d/resource-reservation-system-6accbe6310dbb6efb5d32669
-
 ## Architecture
 
 Pages use server components to check the current user and load page data through the shared Prisma client. Form submissions invoke Server Actions in `src/app/actions/`. Protected actions perform their own required authentication and authorization, validate untrusted form values with Zod, apply the relevant business rules, and then access PostgreSQL. Registration and login validate credentials before creating or reading the session. The acting user ID for reservations comes from the authenticated database user, not the form.
@@ -281,6 +279,3 @@ Manual checks for the app:
 - Reservation notifications.
 - Reservation approval workflows.
 
-## Demo video
-
-[https://drive.google.com/file/d/18Zpyj6Hp11TTjrXdggNCcSd5UtVZV5bu/view?usp=drive_link]
