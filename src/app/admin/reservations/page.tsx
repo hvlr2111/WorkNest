@@ -150,23 +150,24 @@ async function AdminReservations({
   });
 
   return (
-    <main className="mx-auto w-full max-w-6xl flex-1 space-y-8 p-6">
+    <main className="mx-auto w-full max-w-7xl flex-1 space-y-10 px-5 py-10 sm:px-6 lg:py-12">
       <header>
-        <h1 className="text-2xl font-semibold">All Reservations</h1>
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">Operations overview</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">All Reservations</h1>
         <p className="mt-2 text-muted-foreground">
           Review bookings and resource usage for this week.
         </p>
       </header>
 
       <section className="space-y-4" aria-labelledby="usage-heading">
-        <h2 id="usage-heading" className="text-xl font-semibold">
+        <h2 id="usage-heading" className="text-xl font-semibold tracking-tight">
           This week&apos;s usage
         </h2>
         <Card>
-          <CardHeader>
-            <CardTitle>Total confirmed reservations</CardTitle>
+          <CardHeader className="pb-2">
+            <CardTitle className="text-sm font-semibold text-muted-foreground">Total confirmed reservations</CardTitle>
           </CardHeader>
-          <CardContent className="text-3xl font-semibold">
+          <CardContent className="pb-5 text-4xl font-semibold tracking-tight text-primary">
             {weeklyConfirmedCount}
           </CardContent>
         </Card>
@@ -182,10 +183,25 @@ async function AdminReservations({
                   <CardTitle>{resource.name}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-1">
-                  <p>{resource.bookings} bookings this week</p>
-                  <p className="text-sm text-muted-foreground">
-                    {resource.utilization.toFixed(1)}% utilization
-                  </p>
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-sm">{resource.bookings} bookings this week</p>
+                    <p className="text-sm font-semibold text-primary">
+                      {resource.utilization.toFixed(1)}%
+                    </p>
+                  </div>
+                  <div
+                    className="mt-3 h-2 overflow-hidden rounded-full bg-secondary"
+                    role="progressbar"
+                    aria-label={`${resource.name} utilization`}
+                    aria-valuemin={0}
+                    aria-valuemax={100}
+                    aria-valuenow={resource.utilization}
+                  >
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-primary to-emerald-400 transition-[width]"
+                      style={{ width: `${resource.utilization}%` }}
+                    />
+                  </div>
                 </CardContent>
               </Card>
             ))}

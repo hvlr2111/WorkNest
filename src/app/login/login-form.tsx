@@ -22,9 +22,10 @@ export function LoginForm() {
   );
 
   return (
-    <Card className="w-full max-w-sm">
+    <Card className="auth-card w-full max-w-md justify-self-center">
       <CardHeader>
-        <CardTitle>Log in</CardTitle>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">Welcome back</p>
+        <CardTitle className="text-2xl font-semibold tracking-tight">Log in</CardTitle>
         <CardDescription>Sign in to reserve resources.</CardDescription>
       </CardHeader>
       <CardContent>
@@ -40,7 +41,7 @@ export function LoginForm() {
               aria-invalid={Boolean(state?.errors?.email)}
             />
             {state?.errors?.email ? (
-              <p className="text-sm text-destructive">{state.errors.email[0]}</p>
+              <p className="rounded-lg border border-destructive/15 bg-destructive/5 px-3 py-2 text-sm text-destructive">{state.errors.email[0]}</p>
             ) : null}
           </div>
           <div className="flex flex-col gap-1.5">
@@ -55,11 +56,11 @@ export function LoginForm() {
               aria-invalid={Boolean(state?.errors?.password)}
             />
             {state?.errors?.password ? (
-              <p className="text-sm text-destructive">{state.errors.password[0]}</p>
+              <p className="rounded-lg border border-destructive/15 bg-destructive/5 px-3 py-2 text-sm text-destructive">{state.errors.password[0]}</p>
             ) : null}
           </div>
           {state?.message ? (
-            <p className="text-sm text-destructive">{state.message}</p>
+            <p role="alert" className="rounded-lg border border-destructive/15 bg-destructive/5 px-3 py-2 text-sm text-destructive">{state.message}</p>
           ) : null}
           <Button type="submit" disabled={pending}>
             {pending ? "Signing in…" : "Log in"}
@@ -69,7 +70,7 @@ export function LoginForm() {
       <CardFooter>
         <p className="text-sm text-muted-foreground">
           No account?{" "}
-          <Link href="/register" className="text-foreground underline">
+          <Link href="/register" className="font-semibold text-primary underline-offset-4 hover:underline">
             Register
           </Link>
         </p>

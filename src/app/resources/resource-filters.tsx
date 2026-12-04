@@ -47,42 +47,44 @@ export function ResourceFilters({ categories, searchParams }: ResourceFiltersPro
   );
 
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex flex-1 flex-col gap-2 sm:flex-row">
-        <form onSubmit={handleSearchSubmit} className="flex min-w-0 flex-1 gap-2">
-          <Input
-            aria-label="Search resources by name"
-            placeholder="Search resources..."
-            className="min-w-0 max-w-sm flex-1"
-            value={searchValue}
-            onChange={handleSearchChange}
-          />
-          <Button type="submit" variant="outline">
-            Search
-          </Button>
-        </form>
-        <Select
-          value={searchParams.category || "all"}
-          onValueChange={(value) =>
-            updateFilter("category", value === "all" ? "" : (value ?? ""))
-          }
-        >
-          <SelectTrigger className="w-full sm:w-[180px]">
-            <SelectValue placeholder="All categories">
-              {searchParams.category === "all" || !searchParams.category
-                ? "All categories"
-                : selectedCategory?.name || "All categories"}
-            </SelectValue>
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="all">All categories</SelectItem>
-            {categories.map((category) => (
-              <SelectItem key={category.id} value={category.id}>
-                {category.name}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+    <div className="rounded-2xl border border-white/80 bg-white/65 p-4 shadow-sm backdrop-blur-sm sm:p-5">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex flex-1 flex-col gap-2 sm:flex-row">
+          <form onSubmit={handleSearchSubmit} className="flex min-w-0 flex-1 gap-2">
+            <Input
+              aria-label="Search resources by name"
+              placeholder="Search by resource name..."
+              className="min-w-0 max-w-xl flex-1"
+              value={searchValue}
+              onChange={handleSearchChange}
+            />
+            <Button type="submit" variant="outline">
+              Search
+            </Button>
+          </form>
+          <Select
+            value={searchParams.category || "all"}
+            onValueChange={(value) =>
+              updateFilter("category", value === "all" ? "" : (value ?? ""))
+            }
+          >
+            <SelectTrigger className="w-full sm:w-[180px]">
+              <SelectValue placeholder="All categories">
+                {searchParams.category === "all" || !searchParams.category
+                  ? "All categories"
+                  : selectedCategory?.name || "All categories"}
+              </SelectValue>
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="all">All categories</SelectItem>
+              {categories.map((category) => (
+                <SelectItem key={category.id} value={category.id}>
+                  {category.name}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </div>
       </div>
     </div>
   );

@@ -61,10 +61,11 @@ async function AdminResourcesContent({
   });
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 p-6">
-      <div className="mb-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-6 lg:py-12">
+      <div className="mb-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
         <div>
-          <h1 className="text-2xl font-semibold">Manage Resources</h1>
+          <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">Workspace settings</p>
+          <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">Manage Resources</h1>
           <p className="mt-2 text-muted-foreground">
             Add, edit, and manage resources and categories.
           </p>

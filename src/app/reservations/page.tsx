@@ -41,17 +41,18 @@ async function MyReservations() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 p-6">
-      <header className="mb-6">
-        <h1 className="text-2xl font-semibold">My Reservations</h1>
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-6 lg:py-12">
+      <header className="mb-8">
+        <p className="mb-3 text-xs font-bold uppercase tracking-[0.2em] text-primary">Your schedule</p>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">My Reservations</h1>
         <p className="mt-2 text-muted-foreground">
           View and manage your resource bookings.
         </p>
       </header>
       {reservations.length === 0 ? (
-        <Card>
-          <CardContent className="py-12 text-center">
-            <p className="text-lg text-muted-foreground">
+        <Card className="border-dashed bg-white/70">
+          <CardContent className="py-14 text-center">
+            <p className="text-lg font-medium text-muted-foreground">
               You have no reservations yet.
             </p>
           </CardContent>

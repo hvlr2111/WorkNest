@@ -33,14 +33,14 @@ export function ReservationFilters({
   return (
     <form
       action={applyFilters}
-      className="grid gap-3 rounded-md border p-4 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]"
+      className="grid gap-3 rounded-2xl border border-white/80 bg-white/70 p-4 shadow-sm sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr_auto]"
     >
       <label className="space-y-1 text-sm">
         <span>Resource</span>
         <select
           name="resource"
           defaultValue={filters.resource}
-          className="h-9 w-full rounded-md border bg-background px-3"
+          className="filter-control h-11 w-full rounded-xl border border-input bg-white/80 px-3"
         >
           <option value="">All resources</option>
           {resources.map((resource) => (
@@ -55,7 +55,7 @@ export function ReservationFilters({
         <select
           name="status"
           defaultValue={filters.status}
-          className="h-9 w-full rounded-md border bg-background px-3"
+          className="filter-control h-11 w-full rounded-xl border border-input bg-white/80 px-3"
         >
           <option value="">All statuses</option>
           <option value="CONFIRMED">Confirmed</option>
@@ -68,7 +68,7 @@ export function ReservationFilters({
           type="date"
           name="from"
           defaultValue={filters.from}
-          className="h-9 w-full rounded-md border bg-background px-3"
+          className="filter-control h-11 w-full rounded-xl border border-input bg-white/80 px-3"
         />
       </label>
       <label className="space-y-1 text-sm">
@@ -77,7 +77,7 @@ export function ReservationFilters({
           type="date"
           name="to"
           defaultValue={filters.to}
-          className="h-9 w-full rounded-md border bg-background px-3"
+          className="filter-control h-11 w-full rounded-xl border border-input bg-white/80 px-3"
         />
       </label>
       <Button type="submit" className="self-end">

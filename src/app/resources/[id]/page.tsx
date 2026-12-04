@@ -113,8 +113,8 @@ async function ResourceDetailContent({
   const initialStart = findNextFreeColomboStart(now, upcomingReservations);
 
   return (
-    <main className="mx-auto w-full max-w-5xl flex-1 p-6">
-      <div className="mb-6">
+    <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-8 sm:px-6 lg:py-10">
+      <div className="mb-8">
         <Button
           variant="ghost"
           nativeButton={false}
@@ -123,7 +123,7 @@ async function ResourceDetailContent({
         >
           ← Back to resources
         </Button>
-        <h1 className="text-2xl font-semibold">{resource.name}</h1>
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">{resource.name}</h1>
         <Badge variant="secondary" className="mt-2">
           {resource.category.name}
         </Badge>
